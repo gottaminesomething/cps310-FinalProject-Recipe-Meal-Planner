@@ -1,22 +1,13 @@
 # CPS 310 Final Project Starter
 ## Recipe & Meal Planner
 
-This repository contains the starter code for the CPS 310 final project.
-
-The application currently supports:
-
-- loading recipe data from JSON
-- listing all recipes
-- searching recipes by name
-- filtering recipes by category
-- viewing recipe details
-- loading basic configuration from `config.json`
-
-This is intentionally a **starter project**, not a finished application.
+A Python command-line application for the CPS 310 final project. Browse recipes, keep a list of favorites during a session, or get a random meal suggestion.
 
 ## Setup
 
-### Windows
+Run these commands from the repository directory. The app uses the Python standard library, and `requirements.txt` installs pytest for running the tests.
+
+### Windows (PowerShell)
 
 ```powershell
 python -m venv .venv
@@ -25,27 +16,37 @@ python -m pip install -r requirements.txt
 python app.py
 ```
 
-### macOS
+### macOS and Linux
 
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
-python3 -m pip install -r requirements.txt
+python -m pip install -r requirements.txt
 python3 app.py
 ```
 
+## Menu
+
+| Option | Action |
+| --- | --- |
+| 1 | List all recipes with their categories and recipe numbers. |
+| 2 | Search recipe names by partial match, ignoring case. |
+| 3 | Filter by an exact category name, ignoring case. |
+| 4 | View a recipe's servings, prep and cook times, and ingredient quantities. |
+| 5 | Add a recipe to favorites using its number from option 1. Each recipe can be added once. |
+| 6 | List favorite recipes. |
+| 7 | Show the details of a randomly selected recipe. |
+| 8 | Generate a grocery list. This option is a placeholder. |
+| 9 | Exit the app. |
+
+The app loads the title and data file paths from `config.json`. The included recipe catalog is in `recipes.json`, and `Favorites.json` supplies the favorites loaded at startup. Favorites added through the menu last until the app exits.
+
 ## Run Tests
 
-### Windows
+The tests cover recipe search, category filtering, and loading recipes, configuration, and favorites from JSON.
 
-```powershell
+With the virtual environment active, run the following command from the repository directory.
+
+```sh
 python -m pytest -v
 ```
-
-### macOS
-
-```bash
-python3 -m pytest -v
-```
-
-You are expected to make your own design decisions as you extend the project during the final project.
