@@ -86,7 +86,26 @@ def get_random_meal(recipes):
 	getrandom = random.randrange(1,len(recipes))
 	display_recipe(recipes[getrandom - 1])
 
-
+def generate_grocery_list(favorites):
+	#look at favorites list, pull all ingredients with count 1, increment count on subsequent same items, print the result
+	ingredients = []
+	for fav in favorites:
+		for item in fav.ingredients:
+			if item in ingredients:
+				index = ingredients.index(item)
+				ingredients[index].count += 1
+				ingredients[index].quantity += item.quantity
+			else:
+				ingredients.append(obj.ingredient(
+					item.name,
+					item.quantity,
+					item.unit
+					))
+	print("Grocery List")
+	print("==============")
+	print(f"{'Name':<20} {'Qty':<5} {'Unit':<10} {'Count':<5}")
+	for item in ingredients:
+		print(f"{item.name:<20} {item.quantity:<5} {item.unit:<10} {item.count:<5}")
 
 def main():
 	"""Run the starter Recipe & Meal Planner."""
@@ -126,13 +145,13 @@ def main():
 			view_favorites(obj.favoriteList)
 		elif choice == "7":
 			get_random_meal(recipes)
-		elif choice == "8":#TODO
-				pass    
+		elif choice == "8":
+			generate_grocery_list(obj.favoriteList)
 		elif choice == "9":
 			print("Goodbye!")
 			break
 		else:
-			print("Invalid option. Please choose 1-5.")
+			print("Invalid option. Please choose 1-9.")
 
 
 if __name__ == "__main__":
