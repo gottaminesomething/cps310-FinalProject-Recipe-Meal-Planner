@@ -1,7 +1,10 @@
-# CPS 310 Final Project Starter
+# CPS 310 Final Project
 ## Recipe & Meal Planner
 
-A Python command-line application for the CPS 310 final project. Browse recipes, keep a list of favorites during a session, or get a random meal suggestion.
+A Python command-line application for the CPS 310 final project.
+Browse recipes, search and filter recipes, maintain a list of favorites,
+get random meal suggestions, and generate a grocery list based on
+your favorite recipes.
 
 ## Setup
 
@@ -36,17 +39,54 @@ python3 app.py
 | 5 | Add a recipe to favorites using its number from option 1. Each recipe can be added once. |
 | 6 | List favorite recipes. |
 | 7 | Show the details of a randomly selected recipe. |
-| 8 | Generate a grocery list. This option is a placeholder. |
+| 8 | Generate a grocery list from favorite recipes, combining ingredient quantities with matching names and units and displaying how many recipes use each ingredient. |
 | 9 | Exit the app. |
 
 The app loads the title and data file paths from `config.json`. The included recipe catalog is in `recipes.json`, and `Favorites.json` supplies the favorites loaded at startup. Favorites added through the menu last until the app exits.
 
 ## Run Tests
 
-The tests cover recipe search, category filtering, and loading recipes, configuration, and favorites from JSON.
-
-With the virtual environment active, run the following command from the repository directory.
+The test suite contains 28 test cases covering recipe searches,
+category filtering, configuration loading, favorites management,
+random meal selection, and grocery list generation. Tests include
+normal functionality, invalid input, boundary conditions, and
+empty datasets.
 
 ```sh
 python -m pytest -v
 ```
+## Running with Docker
+
+Docker must be installed and running.
+
+From the repository directory, build the Docker image:
+
+```bash
+docker build -t recipe-app .
+```
+
+Run the application interactively:
+
+```bash
+docker run --rm -it recipe-app
+```
+
+The `-it` flags allow interaction with the command-line menu.
+The `--rm` flag removes the container after the application exits.
+
+## Continuous Integration
+
+GitHub Actions automatically runs the pytest test suite on
+configured repository events. Workflow results can be viewed
+under the Actions tab of the GitHub repository.
+
+## Security
+
+Dependabot and CodeQL are configured through GitHub to help
+identify vulnerable dependencies and potential security issues
+within the source code.
+
+## AI-Assisted Development
+
+Information about AI usage, implementation decisions, and
+verification can be found in [AI_USAGE.md](AI_USAGE.md).
