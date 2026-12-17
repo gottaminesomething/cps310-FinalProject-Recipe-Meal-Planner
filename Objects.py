@@ -17,8 +17,11 @@ class ingredient():
 		self.name = name
 		self.quantity = quantity
 		self.unit = unit
-	def __str(self):
+		self.count = 1
+	def __str__(self):
 		return f"{self.name},{self.quantity},{self.unit}"
+	def __eq__(self, other):
+		return self.name == other.name and self.unit == other.unit
 
 
 favoriteList = []

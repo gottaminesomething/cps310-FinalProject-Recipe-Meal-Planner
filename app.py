@@ -48,26 +48,36 @@ def choose_recipe(recipes):
 	display_recipe(recipes[selection - 1])
 
 def favorite_recipies(add, recipes):
-		recipe = recipes[int(add) - 1]
-		for fav in obj.favoriteList:
-			if fav.name == recipe["name"]:
-				print("Recipe is already a favorite.")
-				return		
-		ingredients = []
-		for item in recipe["ingredients"]:
-			ingredients.append(obj.ingredient(
-				item["name"],
-				item["quantity"],
-				item["unit"]
-			))
-		obj.favoriteList.append(obj.favorite(
-			recipe["name"],
-			recipe["category"],
-			recipe["servings"],
-			recipe["prep_time"],
-			recipe["cook_time"],
-			ingredients
+	try:
+		selection = int(add)
+	except ValueError:
+		print("Invalid selection.")
+		return
+
+	if selection < 1 or selection > len(recipes):
+		print("Invalid selection.")
+		return
+
+	recipe = recipes[selection - 1]
+	for fav in obj.favoriteList:
+		if fav.name == recipe["name"]:
+			print("Recipe is already a favorite.")
+			return		
+	ingredients = []
+	for item in recipe["ingredients"]:
+		ingredients.append(obj.ingredient(
+			item["name"],
+			item["quantity"],
+			item["unit"]
 		))
+	obj.favoriteList.append(obj.favorite(
+		recipe["name"],
+		recipe["category"],
+		recipe["servings"],
+		recipe["prep_time"],
+		recipe["cook_time"],
+		ingredients
+	))
 
 def view_favorites(favorites):
 	"""Display a numbered list of recipe names."""
@@ -83,10 +93,29 @@ def view_favorites(favorites):
 def get_random_meal(recipes):
 	if not recipes:
 		return
-	getrandom = random.randrange(1,len(recipes))
+	getrandom = random.randrange(1,len(recipes)+1)
 	display_recipe(recipes[getrandom - 1])
 
-
+def generate_grocery_list(favorites):
+	#look at favorites list, pull all ingredients with count 1, increment count on subsequent same items, print the result
+	ingredients = []
+	for fav in favorites:
+		for item in fav.ingredients:
+			if item in ingredients:
+				index = ingredients.index(item)
+				ingredients[index].count += 1
+				ingredients[index].quantity += item.quantity
+			else:
+				ingredients.append(obj.ingredient(
+					item.name,
+					item.quantity,
+					item.unit
+					))
+	print("Grocery List")
+	print("==============")
+	print(f"{'Name':<20} {'Qty':<5} {'Unit':<10} {'Count':<5}")
+	for item in ingredients:
+		print(f"{item.name:<20} {item.quantity:<5} {item.unit:<10} {item.count:<5}")
 
 def main():
 	"""Run the starter Recipe & Meal Planner."""
@@ -126,13 +155,13 @@ def main():
 			view_favorites(obj.favoriteList)
 		elif choice == "7":
 			get_random_meal(recipes)
-		elif choice == "8":#TODO
-				pass    
+		elif choice == "8":
+			generate_grocery_list(obj.favoriteList)
 		elif choice == "9":
 			print("Goodbye!")
 			break
 		else:
-			print("Invalid option. Please choose 1-5.")
+			print("Invalid option. Please choose 1-9.")
 
 
 if __name__ == "__main__":
